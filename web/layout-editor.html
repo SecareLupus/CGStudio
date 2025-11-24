@@ -71,6 +71,20 @@
           </label>
         </div>
         <div class="field-full dynamic-fields" id="field-editor"></div>
+        <div class="editor-grid">
+          <label class="field">
+            <span>HTML template (use {{fieldId}} placeholders)</span>
+            <textarea id="layout-html" rows="8" class="code-editor" placeholder="<div class='card'>{{name}}</div>"></textarea>
+          </label>
+          <label class="field">
+            <span>CSS</span>
+            <textarea id="layout-css" rows="8" class="code-editor" placeholder=".card { }"></textarea>
+          </label>
+        </div>
+        <div class="layout-preview-pane">
+          <div class="eyebrow">Preview</div>
+          <div id="layout-preview-render" class="layout-render-surface"></div>
+        </div>
       </section>
     </main>
   </div>

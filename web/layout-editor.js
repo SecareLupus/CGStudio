@@ -4,6 +4,9 @@ const layoutListEl = document.querySelector('#layout-list');
 const layoutTitleEl = document.querySelector('#layout-title');
 const fieldEditorEl = document.querySelector('#field-editor');
 const fileInputGame = document.querySelector('#file-input-game');
+const layoutHtmlInput = document.querySelector('#layout-html');
+const layoutCssInput = document.querySelector('#layout-css');
+const layoutPreviewRender = document.querySelector('#layout-preview-render');
 const loadSampleBtn = document.querySelector('#load-sample');
 const downloadGameBtn = document.querySelector('#download-game');
 const addLayoutBtn = document.querySelector('#add-layout');
@@ -88,6 +91,9 @@ function renderLayoutList() {
 function renderLayoutEditor() {
 	const layout = getCurrentLayout();
 	fieldEditorEl.innerHTML = '';
+	layoutHtmlInput.value = '';
+	layoutCssInput.value = '';
+	layoutPreviewRender.innerHTML = '';
 	if (!layout) {
 		layoutTitleEl.textContent = 'Select a layout';
 		return;
@@ -98,24 +104,37 @@ function renderLayoutEditor() {
 	const selector = document.createElement('div');
 	selector.className = 'field field-full';
 	selector.innerHTML = `<span>Visible fields</span>`;
-	const list = document.createElement('div');
-	list.className = 'field-list';
+	const table = document.createElement('table');
+	table.className = 'field-table';
+	table.innerHTML = `
+<thead>
+  <tr><th>Show</th><th>Label</th><th>Id</th><th>Kind</th></tr>
+</thead>
+<tbody></tbody>`;
+	const tbody = table.querySelector('tbody');
 
 	(layout.fields || []).forEach(f => {
-		const item = document.createElement('label');
-		item.className = 'toggle';
+		const row = document.createElement('tr');
+		const visibleCell = document.createElement('td');
 		const input = document.createElement('input');
 		input.type = 'checkbox';
 		input.checked = layoutState.activeFieldIds.includes(f.id);
 		input.addEventListener('change', () => toggleFieldVisibility(f.id, input.checked));
-		const text = document.createElement('span');
-		text.textContent = `${f.label || f.id} (${f.kind || ''})`;
-		item.appendChild(input);
-		item.appendChild(text);
-		list.appendChild(item);
+		visibleCell.appendChild(input);
+		const labelCell = document.createElement('td');
+		labelCell.textContent = f.label || f.id;
+		const idCell = document.createElement('td');
+		idCell.textContent = f.id || '';
+		const kindCell = document.createElement('td');
+		kindCell.textContent = f.kind || '';
+		row.appendChild(visibleCell);
+		row.appendChild(labelCell);
+		row.appendChild(idCell);
+		row.appendChild(kindCell);
+		tbody.appendChild(row);
 	});
 
-	selector.appendChild(list);
+	selector.appendChild(table);
 	fieldEditorEl.appendChild(selector);
 
 	const preview = document.createElement('div');
@@ -133,6 +152,10 @@ function renderLayoutEditor() {
 
 	preview.appendChild(previewGrid);
 	fieldEditorEl.appendChild(preview);
+
+	layoutHtmlInput.value = layout.html || defaultHtml(layout);
+	layoutCssInput.value = layout.css || defaultCss();
+	renderLivePreview();
 }
 
 function toggleFieldVisibility(fieldId, isVisible) {
@@ -167,6 +190,160 @@ function downloadGame() {
 	a.download = `${game.id || 'game'}.json`;
 	a.click();
 	URL.revokeObjectURL(url);
+}
+
+function buildSampleData(layout) {
+	const data = { name: 'Sample Card' };
+	(layout.fields || []).forEach(f => {
+		if (layoutState.activeFieldIds.includes(f.id)) {
+			const sample = f.default !== undefined && f.default !== '' ? f.default : `Sample ${f.label || f.id}`;
+			data[f.id] = sample;
+		}
+	});
+	return data;
+}
+
+function renderLivePreview() {
+	const layout = getCurrentLayout();
+	if (!layout) return;
+	layout.html = layoutHtmlInput.value;
+	layout.css = layoutCssInput.value;
+	const base = buildSampleData(layout);
+	const derived = computeDerived(base, getCurrentGame()?.derived);
+	const ctx = { ...base, ...derived };
+	const rendered = renderTemplate(layout.html || '', ctx);
+	const renderedCss = renderTemplate(layout.css || '', ctx);
+	layoutPreviewRender.innerHTML = `<style>${renderedCss || ''}</style>${rendered}`;
+}
+
+function defaultHtml(layout) {
+	const fields = (layout?.fields || []).slice(0, 4).map(f => `<div><strong>${f.label || f.id}:</strong> {{${f.id}}}</div>`).join('\n  ');
+	return `<div class="card">
+  <header>{{name}}</header>
+  ${fields}
+</div>`;
+}
+
+function defaultCss() {
+	return `.card { background:#111827; color:#e5e7eb; border:1px solid #334155; border-radius:12px; padding:12px; }
+.card header { font-weight:700; margin-bottom:8px; }`;
+}
+
+function truthy(value) {
+	if (typeof value === 'boolean') return value;
+	if (typeof value === 'number') return value !== 0;
+	if (typeof value === 'string') return value.trim() !== '';
+	return false;
+}
+
+function renderTemplate(tpl, data) {
+	let out = tpl;
+
+	const ifEq = /{{#if_eq\s+([\w-]+)\s+"([^"]*)"}}([\s\S]*?)(?:{{else}}([\s\S]*?))?{{\/if_eq}}/g;
+	out = out.replace(ifEq, (_, varName, literal, truthyBlock, falsyBlock = '') => {
+		const val = data[varName];
+		return val === literal ? truthyBlock : falsyBlock;
+	});
+
+	const ifBlock = /{{#if\s+([\w-]+)}}([\s\S]*?)(?:{{else}}([\s\S]*?))?{{\/if}}/g;
+	out = out.replace(ifBlock, (_, varName, truthyBlock, falsyBlock = '') => {
+		return truthy(data[varName]) ? truthyBlock : falsyBlock;
+	});
+
+	out = out.replace(/{{\s*([\w-]+)\s*}}/g, (_, varName) => {
+		const val = data[varName];
+		return val !== undefined && val !== null ? String(val) : '';
+	});
+
+	return out;
+}
+
+function computeDerived(data) {
+	return computeDerivedFromRules(data, getCurrentGame()?.derived);
+}
+
+function computeDerivedFromRules(data, rules) {
+	const ctx = { ...data };
+	if (!rules || typeof rules !== 'object') {
+		// Fallback to simple defaults if no rules provided
+		const get = key => (ctx[key] || '').toString().trim();
+		const manaCost = get('manaCost');
+		const power = get('power');
+		const toughness = get('toughness');
+		const loyalty = get('loyalty');
+		const flavorText = get('flavorText');
+		const typeLine = get('typeLine');
+		const hasManaCost = manaCost !== '';
+		const hasPower = power !== '';
+		const hasToughness = toughness !== '';
+		const hasPT = hasPower || hasToughness;
+		const hasLoyalty = loyalty !== '';
+		const hasFlavorText = flavorText !== '';
+		const isCreature = typeLine.toLowerCase().includes('creature');
+		const isPlaneswalker = typeLine.toLowerCase().includes('planeswalker');
+		const PTCombined = hasPT ? `${power || '0'}/${toughness || '0'}` : '';
+		const frameClass = isPlaneswalker ? 'mt-card--planeswalker' : (isCreature ? 'mt-card--creature' : 'mt-card--spell');
+		return {
+			hasManaCost,
+			hasPower,
+			hasToughness,
+			hasPT,
+			hasLoyalty,
+			hasFlavorText,
+			isCreature,
+			isPlaneswalker,
+			PTCombined,
+			frameClass,
+		};
+	}
+
+	for (const [key, rule] of Object.entries(rules)) {
+		ctx[key] = evalRule(rule, ctx);
+	}
+	return ctx;
+}
+
+function evalRule(rule, ctx) {
+	if (!rule || typeof rule !== 'object') return '';
+	const type = rule.type;
+	switch (type) {
+		case 'nonEmpty': {
+			const val = (ctx[rule.field] ?? '').toString().trim();
+			return val !== '';
+		}
+		case 'includes': {
+			const val = (ctx[rule.field] ?? '').toString();
+			const match = rule.match || '';
+			if (rule.caseInsensitive !== false) {
+				return val.toLowerCase().includes(match.toLowerCase());
+			}
+			return val.includes(match);
+		}
+		case 'or': {
+			return (rule.fields || []).some(f => truthy(ctx[f]));
+		}
+		case 'and': {
+			return (rule.fields || []).every(f => truthy(ctx[f]));
+		}
+		case 'format': {
+			if (rule.when && !truthy(ctx[rule.when])) return '';
+			const tpl = rule.template || '';
+			return tpl.replace(/{{\s*([\w-]+)\s*}}/g, (_, varName) => ctx[varName] ?? '');
+		}
+		case 'pick': {
+			for (const c of rule.cases || []) {
+				if (c.when && (c.equals !== undefined ? ctx[c.when] === c.equals : truthy(ctx[c.when]))) {
+					return c.value;
+				}
+			}
+			return rule.default ?? '';
+		}
+		case 'value': {
+			return rule.value;
+		}
+		default:
+			return '';
+	}
 }
 
 function loadGameFromFile(file) {
@@ -222,6 +399,8 @@ async function loadSample() {
 loadSampleBtn.addEventListener('click', loadSample);
 addLayoutBtn.addEventListener('click', addLayout);
 downloadGameBtn.addEventListener('click', downloadGame);
+layoutHtmlInput.addEventListener('input', renderLivePreview);
+layoutCssInput.addEventListener('input', renderLivePreview);
 
 gameSelect.addEventListener('change', evt => {
 	state.currentGameId = evt.target.value;
