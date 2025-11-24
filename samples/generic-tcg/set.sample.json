@@ -1,0 +1,42 @@
+{
+  "id": "sample-set",
+  "name": "Sample Set",
+  "description": "Prototype set for validating the new pipeline.",
+  "gameId": "generic-tcg",
+  "metadata": {
+    "authors": ["Prototype Bot"],
+    "created": "2024-06-01T00:00:00Z",
+    "updated": "2024-06-01T00:00:00Z",
+    "version": "0.0.1"
+  },
+  "cards": [
+    {
+      "id": "c-001",
+      "name": "Skyblade Scout",
+      "cardType": "creature",
+      "layout": "standard",
+      "fields": {
+        "cost": "2U",
+        "type": "Creature — Human Scout",
+        "rules": "Flying\nWhen Skyblade Scout enters the battlefield, draw a card.",
+        "stats": "2/1",
+        "rarity": "common"
+      },
+      "keywords": ["Flying"],
+      "tags": ["blue"]
+    },
+    {
+      "id": "c-002",
+      "name": "Furnace Slam",
+      "cardType": "sorcery",
+      "layout": "standard",
+      "fields": {
+        "cost": "1R",
+        "type": "Sorcery",
+        "rules": "Furnace Slam deals 3 damage to any target.\nSmelt the weak. Sharpen the strong.",
+        "rarity": "uncommon"
+      },
+      "tags": ["red", "burn"]
+    }
+  ]
+}

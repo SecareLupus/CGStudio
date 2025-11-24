@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sample Set</title>
+  <style>
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Segoe UI", sans-serif; background: radial-gradient(circle at 20% 20%, #1f2933, #0f1115 50%); color: #e9edf2; margin: 0; padding: 2rem; }
+h1 { margin: 0 0 1rem 0; letter-spacing: 0.02em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.card { background: linear-gradient(145deg, #1b2430, #121820); border: 1px solid #334155; border-radius: 12px; padding: 0.75rem 0.9rem; box-shadow: 0 10px 30px rgba(0,0,0,0.35); min-height: 180px; display: flex; flex-direction: column; }
+.card-header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.card-name { font-weight: 700; font-size: 1.05rem; color: #f5f7fb; }
+.card-cost { font-variant-numeric: tabular-nums; color: #a5b4fc; font-weight: 600; }
+.card-type { color: #cbd5e1; margin: 0.2rem 0 0.4rem 0; font-size: 0.95rem; letter-spacing: 0.01em; }
+.card-body { flex: 1; color: #dbeafe; line-height: 1.4; white-space: pre-line; }
+.card-footer { margin-top: 0.6rem; padding-top: 0.4rem; border-top: 1px solid #334155; font-weight: 700; color: #f5d0c5; }
+  </style>
+</head>
+<body>
+  <h1>Sample Set</h1>
+  <section class="grid">
+    
+<article class="card">
+  <header class="card-header">
+    <div class="card-name">Skyblade Scout</div>
+    <div class="card-cost">2U</div>
+  </header>
+  <div class="card-type">Creature — Human Scout</div>
+  <div class="card-body">
+    <div class="card-rules">Flying
+When Skyblade Scout enters the battlefield, draw a card.</div>
+  </div>
+  <footer class="card-footer"><div class="card-stats">2/1</div></footer>
+</article>
+
+<article class="card">
+  <header class="card-header">
+    <div class="card-name">Furnace Slam</div>
+    <div class="card-cost">1R</div>
+  </header>
+  <div class="card-type">Sorcery</div>
+  <div class="card-body">
+    <div class="card-rules">Furnace Slam deals 3 damage to any target.
+Smelt the weak. Sharpen the strong.</div>
+  </div>
+  
+</article>
+  </section>
+</body>
+</html>

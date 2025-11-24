@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Set",
+  "type": "object",
+  "required": ["id", "name", "gameId", "cards"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "gameId": { "type": "string" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authors": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "created": { "type": "string" },
+        "updated": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "cardType": { "type": "string" },
+          "layout": { "type": "string" },
+          "fields": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "properties": {
+              "cost": { "type": "string" },
+              "type": { "type": "string" },
+              "rules": { "type": "string" },
+              "stats": { "type": "string" },
+              "rarity": { "type": "string" }
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "art": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "uri": { "type": "string" },
+              "credit": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

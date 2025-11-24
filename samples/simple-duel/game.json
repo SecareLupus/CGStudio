@@ -1,0 +1,30 @@
+{
+  "id": "simple-duel",
+  "name": "Simple Duel",
+  "description": "Minimal two-stat game with no costs.",
+  "layouts": [
+    {
+      "id": "fighter",
+      "name": "Fighter",
+      "fields": [
+        { "id": "type", "label": "Class", "kind": "type" },
+        { "id": "rules", "label": "Ability", "kind": "rules" },
+        { "id": "power", "label": "Power", "kind": "stat" },
+        { "id": "guard", "label": "Guard", "kind": "stat" }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "fighter",
+      "name": "Fighter",
+      "layout": "fighter",
+      "fields": [
+        { "id": "type", "label": "Class", "kind": "type", "required": true },
+        { "id": "rules", "label": "Ability", "kind": "rules" },
+        { "id": "power", "label": "Power", "kind": "stat", "required": true },
+        { "id": "guard", "label": "Guard", "kind": "stat", "required": true }
+      ]
+    }
+  ]
+}

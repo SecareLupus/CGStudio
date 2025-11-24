@@ -1,0 +1,29 @@
+{
+  "gameId": "mtg",
+  "cards": [
+    {
+      "name": "Skyblade Scout",
+      "cardType": "creature",
+      "layout": "default",
+      "fields": {
+        "typeLine": "Creature — Human Scout",
+        "text": "Flying\nWhenever Skyblade Scout attacks, scry 1.",
+        "power": "1",
+        "toughness": "2",
+        "rarity": "common"
+      },
+      "frozen": false
+    },
+    {
+      "name": "Furnace Slam",
+      "cardType": "sorcery",
+      "layout": "default",
+      "fields": {
+        "typeLine": "Sorcery",
+        "text": "Furnace Slam deals 3 damage to any target.\nWhen you cast this spell, if it targets a creature, that creature can't block this turn.",
+        "rarity": "uncommon"
+      },
+      "frozen": false
+    }
+  ]
+}

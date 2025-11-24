@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layout Editor</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Prototype</div>
+        <h1>Layout Editor</h1>
+        <p class="lede">Edit game layouts and fields (WYSIWYG-ready definitions).</p>
+      </div>
+      <div class="top-actions">
+        <button id="load-sample" class="btn ghost">Load samples</button>
+        <label class="btn ghost file-label">
+          Load game JSON
+          <input type="file" id="file-input-game" accept=".json" hidden />
+        </label>
+        <button id="download-game" class="btn primary">Download game JSON</button>
+        <a href="./index.html" class="btn ghost">Back to card editor</a>
+      </div>
+    </header>
+
+    <section class="selectors">
+      <div class="field">
+        <span>Game</span>
+        <div class="select-row">
+          <select id="game-select"></select>
+          <button id="add-layout" class="btn ghost">+ Layout</button>
+        </div>
+      </div>
+      <div class="field">
+        <span>Layout</span>
+        <div class="select-row">
+          <select id="layout-select"></select>
+          <button id="add-field" class="btn ghost">+ Field</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="layout layout-editor-grid">
+      <section class="panel list-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Layouts</div>
+            <h2>Layouts</h2>
+          </div>
+        </div>
+        <ul id="layout-list" class="card-list"></ul>
+      </section>
+
+      <section class="panel edit-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Edit layout</div>
+            <h2 id="layout-title">Select a layout</h2>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Layout name</span>
+            <input id="layout-name" type="text" placeholder="Layout name" />
+          </label>
+          <label class="field">
+            <span>Layout id</span>
+            <input id="layout-id" type="text" placeholder="layout-id" />
+          </label>
+        </div>
+        <div class="field-full dynamic-fields" id="field-editor"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./layout-editor.js"></script>
+</body>
+</html>

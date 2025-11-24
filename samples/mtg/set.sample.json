@@ -1,0 +1,38 @@
+{
+  "id": "mtg-sample-set",
+  "name": "Sample MTG Set",
+  "description": "Sample MTG set for prototype editing.",
+  "gameId": "mtg",
+  "cards": [
+    {
+      "id": "mtg-001",
+      "name": "Skyblade Scout",
+      "cardType": "creature",
+      "layout": "default",
+      "fields": {
+        "manaCost": "1U",
+        "typeLine": "Creature — Human Scout",
+        "text": "Flying\nWhenever Skyblade Scout attacks, scry 1.",
+        "power": "1",
+        "toughness": "2",
+        "rarity": "common",
+        "artist": "",
+        "flavorText": ""
+      }
+    },
+    {
+      "id": "mtg-002",
+      "name": "Furnace Slam",
+      "cardType": "sorcery",
+      "layout": "default",
+      "fields": {
+        "manaCost": "1R",
+        "typeLine": "Sorcery",
+        "text": "Furnace Slam deals 3 damage to any target.\nWhen you cast this spell, if it targets a creature, that creature can't block this turn.",
+        "rarity": "uncommon",
+        "artist": "",
+        "flavorText": ""
+      }
+    }
+  ]
+}

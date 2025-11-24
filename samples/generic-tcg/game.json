@@ -1,0 +1,48 @@
+{
+  "id": "generic-tcg",
+  "name": "Generic TCG",
+  "description": "Baseline game definition for testing schemas and renderer.",
+  "layouts": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "fields": [
+        { "id": "cost", "label": "Cost", "kind": "cost" },
+        { "id": "type", "label": "Type Line", "kind": "type" },
+        { "id": "rules", "label": "Rules Text", "kind": "rules" },
+        { "id": "stats", "label": "Stats", "kind": "stats" },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata" }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "creature",
+      "name": "Creature",
+      "layout": "standard",
+      "fields": [
+        { "id": "type", "label": "Type Line", "kind": "type", "required": true },
+        { "id": "rules", "label": "Rules Text", "kind": "rules" },
+        { "id": "stats", "label": "Power/Toughness", "kind": "stats", "required": true }
+      ]
+    },
+    {
+      "id": "sorcery",
+      "name": "Sorcery",
+      "layout": "standard",
+      "fields": [
+        { "id": "type", "label": "Type Line", "kind": "type", "required": true },
+        { "id": "rules", "label": "Rules Text", "kind": "rules", "required": true }
+      ]
+    },
+    {
+      "id": "instant",
+      "name": "Instant",
+      "layout": "standard",
+      "fields": [
+        { "id": "type", "label": "Type Line", "kind": "type", "required": true },
+        { "id": "rules", "label": "Rules Text", "kind": "rules", "required": true }
+      ]
+    }
+  ]
+}

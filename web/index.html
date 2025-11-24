@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCG Set Editor Prototype</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Prototype</div>
+        <h1>CCG Set Editor</h1>
+        <p class="lede">Game-agnostic card editing with live preview.</p>
+      </div>
+      <div class="top-actions">
+        <button id="load-sample" class="btn ghost">Load samples</button>
+        <label class="btn ghost file-label">
+          Load game JSON
+          <input type="file" id="file-input-game" accept=".json" hidden />
+        </label>
+        <label class="btn ghost file-label">
+          Load set JSON
+          <input type="file" id="file-input-set" accept=".json" hidden />
+        </label>
+        <button id="download-set" class="btn primary">Download set JSON</button>
+      </div>
+    </header>
+
+    <section class="selectors">
+      <div class="field">
+        <span>Game</span>
+        <div class="select-row">
+          <select id="game-select"></select>
+          <button id="new-game" class="btn ghost" disabled title="Import game JSON to add">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <span>Set</span>
+        <div class="select-row">
+          <select id="set-select"></select>
+          <button id="add-set" class="btn ghost">+ Set</button>
+          <button id="freeze-set" class="btn ghost" title="Freeze set and referenced atomic cards">Freeze set</button>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="show-advanced" />
+          <span>Show advanced fields</span>
+        </label>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="panel list-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Cards</div>
+            <h2>Roster</h2>
+          </div>
+          <button id="add-card" class="btn ghost">Add card</button>
+        </div>
+        <ul id="card-list" class="card-list"></ul>
+      </section>
+
+      <section class="panel edit-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Edit</div>
+            <h2 id="edit-title">Select a card</h2>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Name</span>
+            <input id="field-name" type="text" placeholder="Card name" />
+          </label>
+          <label class="field">
+            <span>Card type</span>
+            <select id="field-cardtype"></select>
+          </label>
+          <div id="dynamic-fields" class="field-full dynamic-fields"></div>
+        </div>
+        <div class="layout-chooser">
+          <label class="field">
+            <span>Layout (affects preview)</span>
+            <select id="field-layout"></select>
+          </label>
+          <a class="btn ghost" href="./layout-editor.html" style="align-self:flex-end;">Manage layouts</a>
+        </div>
+        <div class="preview-block">
+          <div class="eyebrow">Live Preview</div>
+          <div id="preview" class="preview"></div>
+          <div id="validation" class="validation"></div>
+          <div class="suggestion-actions">
+            <button id="clear-suggestions" class="btn ghost" style="display:none;">Clear suggestions</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel atomic-panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Atomic</div>
+          <h2>Atomic cards (game-wide)</h2>
+        </div>
+        <div class="top-actions">
+          <button id="refresh-atomic" class="btn ghost">Refresh</button>
+        </div>
+      </div>
+      <ul id="atomic-list" class="card-list"></ul>
+    </section>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

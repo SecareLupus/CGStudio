@@ -1,0 +1,132 @@
+{
+  "id": "mtg",
+  "name": "Magic: The Gathering",
+  "description": "MTG-specific game definition aligned with MTGJSON CardSet/CardAtomic fields.",
+  "layouts": [
+    {
+      "id": "default",
+      "name": "Default Front",
+      "fields": [
+        { "id": "manaCost", "label": "Mana Cost", "kind": "cost" },
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true },
+        { "id": "text", "label": "Rules Text", "kind": "rules" },
+        { "id": "power", "label": "Power", "kind": "stat" },
+        { "id": "toughness", "label": "Toughness", "kind": "stat" },
+        { "id": "loyalty", "label": "Loyalty", "kind": "stat" },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true },
+        { "id": "flavorText", "label": "Flavor Text", "kind": "rules", "advanced": true },
+        { "id": "artist", "label": "Artist", "kind": "metadata", "advanced": true, "default": "" },
+        { "id": "watermark", "label": "Watermark", "kind": "metadata", "advanced": true },
+        { "id": "frameEffects", "label": "Frame Effects", "kind": "metadata", "advanced": true },
+        { "id": "borderColor", "label": "Border Color", "kind": "metadata", "advanced": true, "default": "black" },
+        { "id": "frameVersion", "label": "Frame Version", "kind": "metadata", "advanced": true, "default": "2015" },
+        { "id": "colorIdentity", "label": "Color Identity", "kind": "metadata", "advanced": true },
+        { "id": "colors", "label": "Colors", "kind": "metadata", "advanced": true }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "creature",
+      "name": "Creature",
+      "layout": "default",
+      "fields": [
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true, "default": "Creature — " },
+        { "id": "manaCost", "label": "Mana Cost", "kind": "cost" },
+        { "id": "text", "label": "Rules Text", "kind": "rules" },
+        { "id": "power", "label": "Power", "kind": "stat", "required": true },
+        { "id": "toughness", "label": "Toughness", "kind": "stat", "required": true },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true }
+      ]
+    },
+    {
+      "id": "artifact",
+      "name": "Artifact",
+      "layout": "default",
+      "fields": [
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true, "default": "Artifact" },
+        { "id": "manaCost", "label": "Mana Cost", "kind": "cost" },
+        { "id": "text", "label": "Rules Text", "kind": "rules" },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true }
+      ]
+    },
+    {
+      "id": "enchantment",
+      "name": "Enchantment",
+      "layout": "default",
+      "fields": [
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true, "default": "Enchantment — " },
+        { "id": "manaCost", "label": "Mana Cost", "kind": "cost" },
+        { "id": "text", "label": "Rules Text", "kind": "rules" },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true }
+      ]
+    },
+    {
+      "id": "instant",
+      "name": "Instant",
+      "layout": "default",
+      "fields": [
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true, "default": "Instant" },
+        { "id": "manaCost", "label": "Mana Cost", "kind": "cost" },
+        { "id": "text", "label": "Rules Text", "kind": "rules", "required": true },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true }
+      ]
+    },
+    {
+      "id": "land",
+      "name": "Land",
+      "layout": "default",
+      "fields": [
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true, "default": "Land" },
+        { "id": "text", "label": "Rules Text", "kind": "rules" },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true }
+      ]
+    },
+    {
+      "id": "planeswalker",
+      "name": "Planeswalker",
+      "layout": "default",
+      "fields": [
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true, "default": "Legendary Planeswalker — " },
+        { "id": "manaCost", "label": "Mana Cost", "kind": "cost" },
+        { "id": "text", "label": "Rules Text", "kind": "rules", "required": true },
+        { "id": "loyalty", "label": "Loyalty", "kind": "stat", "required": true },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true }
+      ]
+    },
+    {
+      "id": "battle",
+      "name": "Battle",
+      "layout": "default",
+      "fields": [
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true, "default": "Battle — Siege" },
+        { "id": "manaCost", "label": "Mana Cost", "kind": "cost" },
+        { "id": "text", "label": "Rules Text", "kind": "rules", "required": true },
+        { "id": "defense", "label": "Defense", "kind": "stat", "required": true },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true }
+      ]
+    },
+    {
+      "id": "sorcery",
+      "name": "Sorcery",
+      "layout": "default",
+      "fields": [
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true, "default": "Sorcery" },
+        { "id": "manaCost", "label": "Mana Cost", "kind": "cost" },
+        { "id": "text", "label": "Rules Text", "kind": "rules", "required": true },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true }
+      ]
+    },
+    {
+      "id": "tribal",
+      "name": "Tribal",
+      "layout": "default",
+      "fields": [
+        { "id": "typeLine", "label": "Type Line", "kind": "type", "required": true, "default": "Tribal — " },
+        { "id": "manaCost", "label": "Mana Cost", "kind": "cost" },
+        { "id": "text", "label": "Rules Text", "kind": "rules" },
+        { "id": "rarity", "label": "Rarity", "kind": "metadata", "required": true }
+      ]
+    }
+  ]
+}

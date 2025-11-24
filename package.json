@@ -1,0 +1,18 @@
+{
+  "name": "ccgset-prototype",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Prototype for a modern, game-agnostic card game set editor (CLI + schemas + HTML render).",
+  "bin": {
+    "ccgset": "src/cli.js"
+  },
+  "scripts": {
+    "validate:sample": "node src/cli.js validate samples/generic-tcg/set.sample.json",
+    "render:sample": "node src/cli.js render samples/generic-tcg/set.sample.json --out dist/sample.html",
+    "dev:web": "node tools/dev-server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

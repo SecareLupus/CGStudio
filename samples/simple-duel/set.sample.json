@@ -1,0 +1,32 @@
+{
+  "id": "simple-duel-set",
+  "name": "Arena Rumble",
+  "description": "Sample set for Simple Duel game.",
+  "gameId": "simple-duel",
+  "cards": [
+    {
+      "id": "sd-001",
+      "name": "Blade Initiate",
+      "cardType": "fighter",
+      "layout": "fighter",
+      "fields": {
+        "type": "Warrior",
+        "rules": "When this enters, give another fighter +1 power this round.",
+        "power": "2",
+        "guard": "1"
+      }
+    },
+    {
+      "id": "sd-002",
+      "name": "Shield Adept",
+      "cardType": "fighter",
+      "layout": "fighter",
+      "fields": {
+        "type": "Guardian",
+        "rules": "Guard +2 while defending alone.",
+        "power": "1",
+        "guard": "3"
+      }
+    }
+  ]
+}
