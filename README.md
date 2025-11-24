@@ -1,48 +1,49 @@
-Current Capabilities
+# CCG Studio Prototype
 
-C++03/wxWidgets desktop app with autotools + MSVC projects (src/main.cpp, src/gui/*); core modules for set/card models, keywords, packs, styles, and localization in src/data/*.
-GUI features: set editor with cards/keywords/stats/random booster panels (src/gui/set), symbol editor, template/style manager, package installer/updater, printing, HTML/image export, and console panel.
-Automation: interactive CLI and raw mode for scripting/export (doc/cli/cli.txt, --export, --export-images), headless image export/rendering in src/render + src/data/format/*.cpp (HTML, Apprentice/MWS, clipboard, images).
-Extensibility via package system and custom templating/scripting language for games/styles/export (doc/file/index.txt, src/script/*, src/data/stylesheet.*, src/data/export_template.*).
-Extras: spell checker, auto-replace, thumbnailing, update checker, installer bundling.
-Pain Points / Constraints
+A small, dependency-free prototype for a game-agnostic card set editor. It ships JSON schemas, a minimal CLI for validating/rendering sets, and a static web prototype (card editor + layout editor) that exercises the same data shapes.
 
-Outdated stack (wxWidgets-era UI, custom build scripts, handwritten script engine) and Windows/Linux packaging assumptions; slow to modernize or secure.
-Magic-first bias baked into templates and data types; generic card-game abstractions are thin.
-Closed binary assets + ad-hoc package format and installer; no standard package manifest or signed updates.
-Limited testing/CI; little separation between rendering, data model, and UI, making incremental change risky.
-Rendering pipeline is CPU-bound C++/wx image code; no GPU-accelerated or browser-friendly path.
-No collaboration/versioning; file format is bespoke hierarchical text with minimal tooling support.
-Modern Reboot Recommendations
+## What's inside
+- Node 20+ project with no runtime deps (`package.json` only) and a tiny static server in `tools/dev-server.js`.
+- JSON Schemas for games, cards, and sets in `schemas/`.
+- CLI (`src/cli.js`) that validates sets and renders a simple HTML preview.
+- Static web prototypes in `web/`: a set editor (`index.html`) and a layout editor (`layout-editor.html`).
+- Sample game/set data in `samples/` (generic TCG, simple duel, MTG with atomic data).
 
-Core principles: game-agnostic data model (Card, Layout, Variant, Component, Keyword, Cost/Effect, Set, Printing), strict schemas (JSON/YAML + JSON Schema), and plugin-based definitions per game. Treat Magic as one plugin.
-Rendering: template DSL that compiles to HTML/CSS/SVG + Canvas/WebGL for effects; use a constraint/box layout engine and layer compositing. Allow template authors to ship assets, fonts, and helper scripts (sandboxed JS or Lua).
-UX: modern cross-platform desktop using a web stack.
-TypeScript + React + Tauri (Rust shell) for fast startup, system dialogs/printing, and WASM hooks for rendering/layout.
-Alternatively, C++/Qt or Rust/egui if you prefer native widgets; still embed a webview for live preview.
-Backend/collaboration (optional): small service (Node/FastAPI) or peer-to-peer sync for multi-user editing, asset hosting, and template marketplace; integrate git-style history per set.
-Automation: headless CLI that reuses the same rendering pipeline (WASM/Rust crate) for CI/export; expose a stable API and a structured scripting layer (JavaScript or Lua) instead of the legacy DSL.
-Distribution: signed packages for templates/assets with manifests, semver, and integrity hashes; auto-update via HTTPS. Publish a package registry spec so the community can host mirrors.
-Quality: add unit tests for schema validation/rendering, golden image tests for templates, and sample sets per game type. Wire up CI (lint, test, build) and CD for nightly builds.
-Migration: write importers that read old .mse-set/templates into the new schema (one-way), but re-render with the new engine to avoid code reuse.
-Suggested Roadmap (high level)
+## Commands
+- `npm run validate:sample` - validate `samples/generic-tcg/set.sample.json` against the set schema.
+- `npm run render:sample` - render the same sample to `dist/sample.html`.
+- `npm run dev:web` - start a static server at http://127.0.0.1:5173/web/ for the web prototypes.
+- Direct CLI usage: `node src/cli.js validate <set.json>` or `node src/cli.js render <set.json> --out dist/out.html`.
 
-Phase 1: Define schemas and plugin contract; build core model + persistence + CLI skeleton.
-Phase 2: Implement rendering engine (HTML/SVG + Canvas/WASM), live preview UI, and template authoring tools.
-Phase 3: Game packs (Magic, generic TCG), export/print workflows, and package installer/registry.
-Phase 4: Collaboration/versioning, marketplace UX, and advanced features (deck builders, booster/randomizer, rules text helpers).
+## Data formats (schemas/)
+- `game.schema.json` - game id/name, layouts (field definitions with labels/kinds), types (with required/default fields and optional layout override).
+- `card.schema.json` - card id/name/layout plus free-form `fields`, `keywords`, `tags`, and optional `art` metadata.
+- `set.schema.json` - set id/name/gameId, metadata, and an array of cards (each matching the card schema shape).
 
-Prototype (MVP) currently in repo
+## Samples (samples/)
+- `generic-tcg` - simple cost/type/rules/stats layout with creature/sorcery/instant types.
+- `simple-duel` - minimal fighter layout with power/guard stats.
+- `mtg` - MTGJSON-inspired fields (manaCost, typeLine, rules text, P/T, loyalty, rarity, flavor, artist, etc.), layout HTML/CSS, and derived rules for preview flags.
+- MTG atomic registry: `samples/mtg/atomic.sample.json` (shared card definitions by name).
 
-- Location: package.json + src/, schemas/, samples/
-- Commands:
-  - Validate sample set: npm run validate:sample
-  - Render sample HTML: npm run render:sample (outputs dist/sample.html)
-  - Run web editor: npm run dev:web then open http://localhost:5173/web/
-- Schemas: JSON schema drafts for game, card, set in schemas/
-- Sample data: samples/generic-tcg/{game.json,set.sample.json}, samples/simple-duel/{game.json,set.sample.json}, samples/mtg/{game.json,set.sample.json,atomic.sample.json}
-- CLI: ccgset validate <file>, ccgset render <file> --out dist/file.html
-- Web editor prototype (static, no deps): web/index.html + app.js + styles.css
-  - Manage games/sets, load game/set JSON, create sets, edit cards per layout/type, live preview, validation warnings (non-blocking), download set JSON
-  - MTG sample game uses MTGJSON-inspired fields (advanced fields hidden by default) and expanded card types (artifact, enchantment, land, planeswalker, battle, tribal, etc.)
-  - Atomic cards registry per game: auto-apply shared data on same-name cards, freeze/unfreeze atomic cards, freeze set (locks referenced atomics)
+## CLI output
+- Validate prints a success line or a list of schema violations.
+- Render writes a lightweight HTML grid with card name/type/rules/stats using `src/render.js` (creates `dist/` if missing).
+
+## Web prototypes (web/)
+- Card/set editor (`index.html` + `app.js`):
+  - Load sample games/sets, or import your own JSON; download the active set.
+  - Manage games/sets, add cards, switch layouts/types, and edit dynamic fields with optional "advanced" toggle.
+  - Live preview of the active card; warnings for missing required fields or layout/type mismatches.
+  - Type defaults surface as apply/dismiss suggestions; atomic registry shares fields across same-name cards and supports freezing to lock shared fields; freeze a whole set to snapshot atomics.
+  - Layout picker updates fields; validation warnings are non-blocking.
+- Layout editor (`layout-editor.html` + `layout-editor.js`):
+  - Load sample games, add/edit layouts, and toggle which fields are visible in the mini preview.
+  - Edit HTML/CSS templates with a small mustache-style renderer (`{{field}}`, `{{#if field}}...{{/if}}`, `{{#if_eq field "x"}}...{{/if_eq}}`, `{{else}}`).
+  - Derived rules from the game definition populate computed placeholders (see MTG sample for mana/pt/loyalty helpers).
+  - Download the current game definition with updated layouts.
+
+## Notes and limitations
+- Everything is static JS/HTML; no bundler/build. The dev server only serves files.
+- Schemas are intentionally minimal; renderer is a simple HTML preview (no image export or persistence beyond downloads).
+- No automated tests or CI are included yet. Verify CLI commands locally after edits.
